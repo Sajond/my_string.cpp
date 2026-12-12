@@ -11,8 +11,8 @@ class MyString{
     MyString(const char* param);    
     MyString(const MyString& other);     // for assignments like MyString s2 = s4;                                         
     ~MyString();
-}; 
-
+    const char* c_str() const;  
+}
 //---------------------------------------------- //constructors/ destructors (basically memory management in C++) ----------------------------------------------
 MyString:: MyString(){
     str = nullptr;
@@ -35,6 +35,13 @@ MyString::MyString(const MyString& other){
 MyString:: ~MyString(){
     delete[] str; 
    // std::cout << "String deleted" << std::endl; 
+}
+
+// --------------------------------------------------------- METHODS ---------------------------------------------------------------------
+//doube const 1. returned chars cannot be modified, 2. method cannot modify objects member variables. 
+
+const char* MyString:: c_str() const {
+    return str;                             // return pointer to char of std::string object 
 }
 
 
