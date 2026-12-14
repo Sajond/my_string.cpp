@@ -13,6 +13,7 @@ class MyString{
     ~MyString();
     const char* c_str() const;  
     size_t size() const; 
+    MyString operator+(const MyString& other) const; 
 };
 
 //---------------------------------------------- //constructors/ destructors (basically memory management in C++) ----------------------------------------------
@@ -55,10 +56,25 @@ size_t MyString:: size() const {
     return strlen(str); 
 }; 
 
-
-int main(){
-    MyString string = "Hello World"; 
-    MyString string2; 
-    return 0;
-    
+//concat with operator+
+MyString MyString::operator+(const MyString& other) const{
+    char* result = new char[strlen(str) + strlen(other.str) + 1]; 
+    strcpy(result, str); 
+    strcat(result, other.str); 
+    MyString combined(result); 
+    delete[] result; 
+    return combined;  
 }
+
+/* 
+constructors
+concat with operator+
+append with operator+=
+append with append()
+replace pattern inside string
+find
+rfind
+substr
+compare with compare() and operator==()
+operator<<
+access c string with c_str()*/
