@@ -1,5 +1,6 @@
 #include <iostream>
 #include <cstring> 
+#include <stdexcept>
 
 class MyString{
     private:
@@ -17,7 +18,9 @@ class MyString{
     MyString& operator+=(const MyString& other); //modifier so no const?
     MyString& append(const MyString& other); 
     size_t find(const MyString& target, size_t pos = 0) const; //can specify default args in declarations, stays in class dec not func definition. 
+    size_t rfind(const MyString& target, size_t pos = npos) const; 
     static const size_t npos = -1; 
+    MyString substr(size_t pos, size_t len = npos) const; 
     
 };
 
@@ -100,16 +103,67 @@ size_t MyString:: find(const MyString& target, size_t pos) const{
         if(j == strlen(target.str)) return i;
     }
     return npos; //no match
+}
+
+size_t MyString:: rfind(const MyString& target, size_t pos) const{
     
+    if(strlen(target.str) == 0){
+        if(pos > strlen(str)) return strlen(str); 
+        else{ return pos;
+        }
+    } 
+    if(strlen(target.str) > strlen(str)) return npos; 
+    
+    size_t search_start;
+    size_t max_boundary = strlen(str) - strlen(target.str); 
+    if(pos == npos || pos >= max_boundary) search_start = max_boundary; 
+    else(search_start = pos); 
+    
+    for(size_t i = search_start; i >= 0;){
+        size_t j; 
+        
+        for( j = 0; target.str[j] == str [i + j]; j++){
+        }
+        if(j == strlen(target.str)) return i;
+        if(i == 0) break;
+        i--; 
+    }
+    
+    return npos; //no match
+}
+
+MyString MyString::substr(size_t pos, size_t len)const{
+    if(pos > strlen(str)){
+        throw std::out_of_range("substring position out of range");
+    }
+    if(pos == strlen(str)){
+        return MyString(); 
+    }
+    if(len > (strlen(str) - pos)){ //this handles npos aswell as npos is max size_t value
+        len = strlen(str) - pos; 
+    }
+    
+    char* substring = new char[len + 1];
+    size_t i; 
+    for(i = 0 ; i != len; i++){
+        substring[i] = str[pos + i]; 
+    }
+    substring[i] = '\0'; 
+    
+    MyString result(substring); 
+    delete[] substring; 
+    return result; 
+}
+
+std::ostream& operator<<(std::ostream& os, const MyString& string){     //does not belong in the class as it is a non member function/ friend. 
+    os << string.c_str();    //instead of accessing private class info. 
+    return os;  
 }
 
 /* 
 replace pattern inside string
-
-rfind
-substr
 compare with compare() and operator==()
-operator<<
+
 
 
 DONE: 
@@ -118,5 +172,9 @@ concat with operator+
 append with operator+=
 append with append()
 access c string with c_str()
+find
+rfind
+substr
+operator<<
 
 */
